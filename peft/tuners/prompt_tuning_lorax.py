@@ -155,7 +155,7 @@ class PromptEmbeddingLoRAX(torch.nn.Module):
         if config.prompt_tuning_init == PromptTuningInit.TEXT:
             from transformers import AutoTokenizer
 
-            tokenizer = AutoTokenizer.from_pretrained("/data/nas/tangpwei/model_store/t5-base")
+            tokenizer = AutoTokenizer.from_pretrained(config.tokenizer_name_or_path)  # was the authors' local path /data/nas/tangpwei/model_store/t5-base
             init_text = config.prompt_tuning_init_text
             init_token_ids = tokenizer(init_text)["input_ids"]
             # Trim or iterate until num_text_tokens matches total_virtual_tokens
