@@ -21,4 +21,9 @@ def use_tpu_device(training_args):
     PartialState().device = tpu  # shared state: every PartialState/AcceleratorState created later sees it
     setattr(training_args, "__cached__setup_devices", tpu)
     torch.set_float32_matmul_precision("highest")
+    # The Trainer's NaN/Inf filter (`torch.isnan(tr_loss_step) or torch.isinf(tr_loss_step)`, transformers 4.34
+    # trainer.py) branches in Python on a device value: a forced device-to-host sync in every step. It only decides
+    # whether a step's loss enters the *logged* running loss (training is unaffected), so turning it off changes
+    # nothing unless the loss is non-finite, which the L2(e) check rules out.
+    training_args.logging_nan_inf_filter = False
     return training_args.device
