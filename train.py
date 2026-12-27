@@ -47,6 +47,7 @@ from src.tasks import AutoTask, num_labels_mapping
 from src.metrics import TASK_TO_METRICS
 from src.trainer import PEFTSeq2SeqTrainer
 from src.postprocessors import AutoPostProcessor, PostProcessor
+from src.tpu_utils import use_tpu_device
 
 logger = logging.getLogger(__name__)
 
@@ -261,6 +262,7 @@ def main():
         model_args, data_args, training_args = parser.parse_json_file(json_file=os.path.abspath(sys.argv[1]))
     else:
         model_args, data_args, training_args = parser.parse_args_into_dataclasses()
+    use_tpu_device(training_args)  # TorchTPU: Trainer + Accelerate device = tpu, float32 matmul precision "highest"
     #print(model_args)
     #print((data_args))
     #print(training_args)
